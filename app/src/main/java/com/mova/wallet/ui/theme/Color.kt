@@ -2,7 +2,6 @@ package com.mova.wallet.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Trustworthy fintech palette — deep teal primary, calm neutrals
 val TealPrimary = Color(0xFF0F766E)
 val TealOnPrimary = Color(0xFFFFFFFF)
 val TealPrimaryContainer = Color(0xFFCCFBF1)
