@@ -1,15 +1,26 @@
 package com.mova.wallet.ui.wallet
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AccountBalanceWallet
+import androidx.compose.material.icons.outlined.CloudOff
+import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -19,15 +30,20 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mova.wallet.data.repository.MockDataMode
 import com.mova.wallet.ui.wallet.components.BalanceCard
 import com.mova.wallet.ui.wallet.components.ChildrenSection
 import com.mova.wallet.ui.wallet.components.TransactionsSection
+import com.mova.wallet.util.MoneyFormatter
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -36,13 +52,41 @@ fun WalletDashboardScreen(
     viewModel: WalletViewModel
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val demoMode by viewModel.demoMode.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    var menuOpen by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text("Wallet") },
+                actions = {
+                    IconButton(onClick = { menuOpen = true }) {
+                        Icon(Icons.Outlined.MoreVert, contentDescription = "More")
+                    }
+                    DropdownMenu(
+                        expanded = menuOpen,
+                        onDismissRequest = { menuOpen = false }
+                    ) {
+                        MockDataMode.entries.forEach { mode ->
+                            val label = when (mode) {
+                                MockDataMode.LOADED -> "Loaded data"
+                                MockDataMode.EMPTY -> "Empty wallet"
+                                MockDataMode.ERROR -> "Error"
+                            }
+                            DropdownMenuItem(
+                                text = {
+                                    Text(if (mode == demoMode) "$label ✓" else label)
+                                },
+                                onClick = {
+                                    menuOpen = false
+                                    viewModel.setDemoMode(mode)
+                                }
+                            )
+                        }
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background
                 )
@@ -54,7 +98,7 @@ fun WalletDashboardScreen(
         when (val state = uiState) {
             is WalletUiState.Loading -> {
                 Box(
-                    modifier = Modifier
+                    Modifier
                         .fillMaxSize()
                         .padding(padding),
                     contentAlignment = Alignment.Center
@@ -65,7 +109,7 @@ fun WalletDashboardScreen(
 
             is WalletUiState.Success -> {
                 Column(
-                    modifier = Modifier
+                    Modifier
                         .padding(padding)
                         .fillMaxSize()
                         .verticalScroll(rememberScrollState())
@@ -77,7 +121,7 @@ fun WalletDashboardScreen(
                         },
                         modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
                     )
-                    Spacer(modifier = Modifier.height(20.dp))
+                    Spacer(Modifier = Modifier.height(20.dp))
                     ChildrenSection(children = state.dashboard.children)
                     Spacer(modifier = Modifier.height(24.dp))
                     TransactionsSection(transactions = state.dashboard.recentTransactions)
@@ -85,26 +129,82 @@ fun WalletDashboardScreen(
                 }
             }
 
-            // Empty / Error properly in the next step
             is WalletUiState.Empty -> {
-                Box(
-                    modifier = Modifier
+                Column(
+                    Modifier
+                        .padding(padding)
                         .fillMaxSize()
-                        .padding(padding),
-                    contentAlignment = Alignment.Center
+                        .verticalScroll(rememberScrollState())
                 ) {
-                    Text("No activity yet")
+                    BalanceCard(
+                        wallet = state.dashboard.wallet,
+                        onTopUpClick = {
+                            scope.launch { snackbar.showSnackbar("Top Up coming soon") }
+                        },
+                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
+                    )
+                    Column(
+                        Modifier
+                            .fillMaxSize()
+                            .padding(32.dp)
+                            .height(320.dp),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Icon(
+                            Icons.Outlined.AccountBalanceWallet,
+                            contentDescription = null,
+                            modifier = Modifier.size(64.dp),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(Modifier = Modifier.height(16.dp))
+                        Text(
+                            "Nothing here yet",
+                            style = MaterialTheme.typography.titleLarge
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            "Balance is ${MoneyFormatter.format(state.dashboard.wallet.balance)}. " +
+                                "Top up or link a child to get started.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center
+                        )
+                    }
                 }
             }
 
             is WalletUiState.Error -> {
-                Box(
-                    modifier = Modifier
+                Column(
+                    Modifier
                         .fillMaxSize()
-                        .padding(padding),
-                    contentAlignment = Alignment.Center
+                        .padding(padding)
+                        .padding(32.dp),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(state.message)
+                    Icon(
+                        Icons.Outlined.CloudOff,
+                        contentDescription = null,
+                        modifier = Modifier.size(64.dp),
+                        tint = MaterialTheme.colorScheme.error
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Text(
+                        "Couldn't load wallet",
+                        style = MaterialTheme.typography.titleLarge
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        state.message,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center
+                    )
+                    Spacer(modifier = Modifier.height(24.dp))
+                    Button(onClick = viewModel::retry) {
+                        Text("Retry")
+                    }
                 }
             }
         }
