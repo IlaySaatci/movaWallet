@@ -9,9 +9,11 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import com.mova.wallet.data.repository.MockDataMode
 import com.mova.wallet.data.repository.MockWalletRepository
 import com.mova.wallet.data.repository.WalletRepository
+import com.mova.wallet.ui.theme.ChildCardColor
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class WalletViewModel(
@@ -25,6 +27,9 @@ class WalletViewModel(
 
     private val _demoMode = MutableStateFlow(restoreMode())
     val demoMode: StateFlow<MockDataMode> = _demoMode.asStateFlow()
+
+    private val _childColors = MutableStateFlow(restoreChildColors())
+    val childColors: StateFlow<Map<String, ChildCardColor>> = _childColors.asStateFlow()
 
     init {
         mockRepository?.mode = _demoMode.value
@@ -59,13 +64,38 @@ class WalletViewModel(
         refresh()
     }
 
+    fun setChildColor(childId: String, color: ChildCardColor) {
+        _childColors.update { current ->
+            current + (childId to color)
+        }
+        saveChildColors(_childColors.value)
+    }
+
     private fun restoreMode(): MockDataMode {
         val saved = savedStateHandle.get<String>(KEY_MODE) ?: return MockDataMode.LOADED
         return runCatching { MockDataMode.valueOf(saved) }.getOrDefault(MockDataMode.LOADED)
     }
 
+    // "id=COLOR,id2=COLOR2"
+    private fun restoreChildColors(): Map<String, ChildCardColor> {
+        val raw = savedStateHandle.get<String>(KEY_CHILD_COLORS).orEmpty()
+        if (raw.isBlank()) return emptyMap()
+        return raw.split(",")
+            .mapNotNull { part ->
+                val bits = part.split("=")
+                if (bits.size != 2) return@mapNotNull null
+                bits[0] to ChildCardColor.fromName(bits[1])
+            }
+            .toMap()
+    }
+
+    private fun saveChildColors(map: Map<String, ChildCardColor>) {
+        savedStateHandle[KEY_CHILD_COLORS] = map.entries.joinToString(",") { "${it.key}=${it.value.name}" }
+    }
+
     companion object {
         private const val KEY_MODE = "demo_mode"
+        private const val KEY_CHILD_COLORS = "child_colors"
 
         fun factory(
             repository: WalletRepository,

@@ -53,6 +53,7 @@ fun WalletDashboardScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val demoMode by viewModel.demoMode.collectAsStateWithLifecycle()
+    val childColors by viewModel.childColors.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     var menuOpen by remember { mutableStateOf(false) }
@@ -122,7 +123,11 @@ fun WalletDashboardScreen(
                         cardModifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
                     )
                     Spacer(Modifier.height(20.dp))
-                    ChildrenSection(children = state.dashboard.children)
+                    ChildrenSection(
+                        children = state.dashboard.children,
+                        colorByChildId = childColors,
+                        onColorSelected = viewModel::setChildColor
+                    )
                     Spacer(Modifier.height(24.dp))
                     TransactionsSection(transactions = state.dashboard.recentTransactions)
                     Spacer(Modifier.height(24.dp))
