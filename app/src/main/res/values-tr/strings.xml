@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">movaWallet</string>
+
+    <string name="lang_tr">TR</string>
+    <string name="lang_eng">ENG</string>
+    <string name="flag_tr">🇹🇷</string>
+    <string name="flag_eng">🇬🇧</string>
+
+    <string name="tab_wallet">Cüzdan</string>
+    <string name="tab_activity">Hareketler</string>
+    <string name="tab_profile">Profil</string>
+
+    <string name="wallet_title">Cüzdan</string>
+    <string name="available_balance">Kullanılabilir bakiye</string>
+    <string name="top_up">Yükle</string>
+    <string name="top_up_coming_soon">Yükleme yakında</string>
+    <string name="linked_children">Bağlı çocuklar</string>
+    <string name="recent_transactions">Son işlemler</string>
+
+    <string name="more">Diğer</string>
+    <string name="demo_loaded">Dolu veri</string>
+    <string name="demo_empty">Boş cüzdan</string>
+    <string name="demo_error">Hata</string>
+
+    <string name="empty_title">Henüz bir şey yok</string>
+    <string name="empty_message">Bakiye %1$s. Başlamak için yükleme yap veya çocuk bağla.</string>
+
+    <string name="error_title">Cüzdan yüklenemedi</string>
+    <string name="error_wallet_load">Cüzdan servisine ulaşılamadı. Lütfen tekrar dene.</string>
+    <string name="error_generic">Bir şeyler ters gitti</string>
+    <string name="retry">Tekrar dene</string>
+
+    <string name="activity_title">Hareketler</string>
+    <string name="activity_placeholder">Tüm geçmiş daha sonra burada görünecek.</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_placeholder">Hesap ayarları burada olacak.</string>
+
+    <string name="change_color">Renk değiştir</string>
+    <string name="card_color_title">Kart rengi</string>
+    <string name="close">Kapat</string>
+
+    <string name="color_baby_blue">Bebek mavisi</string>
+    <string name="color_pastel_yellow">Pastel sarı</string>
+    <string name="color_pistachio">Fıstık yeşili</string>
+    <string name="color_pastel_pink">Pastel pembe</string>
+    <string name="color_lilac">Lila</string>
+</resources>
