@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
+import com.mova.wallet.R
 import com.mova.wallet.data.repository.MockDataMode
 import com.mova.wallet.data.repository.MockWalletRepository
 import com.mova.wallet.data.repository.WalletRepository
@@ -47,10 +48,8 @@ class WalletViewModel(
                         WalletUiState.Success(data)
                     }
                 }
-                .onFailure { e ->
-                    _uiState.value = WalletUiState.Error(
-                        e.message ?: "Something went wrong"
-                    )
+                .onFailure {
+                    _uiState.value = WalletUiState.Error(R.string.error_wallet_load)
                 }
         }
     }

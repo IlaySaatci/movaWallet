@@ -1,3 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">movaWallet</string>
+
+    <string name="lang_tr">TR</string>
+    <string name="lang_eng">ENG</string>
+    <string name="flag_tr">🇹🇷</string>
+    <string name="flag_eng">🇬🇧</string>
+
+    <string name="tab_wallet">Wallet</string>
+    <string name="tab_activity">Activity</string>
+    <string name="tab_profile">Profile</string>
+
+    <string name="wallet_title">Wallet</string>
+    <string name="available_balance">Available balance</string>
+    <string name="top_up">Top Up</string>
+    <string name="top_up_coming_soon">Top Up coming soon</string>
+    <string name="linked_children">Linked children</string>
+    <string name="recent_transactions">Recent transactions</string>
+
+    <string name="more">More</string>
+    <string name="demo_loaded">Loaded data</string>
+    <string name="demo_empty">Empty wallet</string>
+    <string name="demo_error">Error</string>
+
+    <string name="empty_title">Nothing here yet</string>
+    <string name="empty_message">Balance is %1$s. Top up or link a child to get started.</string>
+
+    <string name="error_title">Couldn\'t load wallet</string>
+    <string name="error_wallet_load">Unable to reach wallet service. Please try again.</string>
+    <string name="error_generic">Something went wrong</string>
+    <string name="retry">Retry</string>
+
+    <string name="activity_title">Activity</string>
+    <string name="activity_placeholder">Full history will show up here later.</string>
+    <string name="profile_title">Profile</string>
+    <string name="profile_placeholder">Account settings go here.</string>
+
+    <string name="change_color">Change color</string>
+    <string name="card_color_title">Card color</string>
+    <string name="close">Close</string>
+
+    <string name="color_baby_blue">Baby blue</string>
+    <string name="color_pastel_yellow">Pastel yellow</string>
+    <string name="color_pistachio">Pistachio green</string>
+    <string name="color_pastel_pink">Pastel pink</string>
+    <string name="color_lilac">Lilac</string>
 </resources>

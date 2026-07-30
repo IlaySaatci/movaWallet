@@ -19,9 +19,7 @@ class MockWalletRepository(
     override suspend fun getDashboard(): Result<WalletDashboard> = withContext(Dispatchers.IO) {
         delay(600) // fake network so we can see loading
         when (mode) {
-            MockDataMode.ERROR -> Result.failure(
-                IOException("Unable to reach wallet service. Please try again.")
-            )
+            MockDataMode.ERROR -> Result.failure(IOException("wallet_load_failed"))
             MockDataMode.LOADED -> loadAsset("mock_wallet.json")
             MockDataMode.EMPTY -> loadAsset("mock_wallet_empty.json")
         }

@@ -35,9 +35,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.mova.wallet.R
 import com.mova.wallet.domain.model.Child
 import com.mova.wallet.ui.theme.ChildCardColor
 import com.mova.wallet.util.MoneyFormatter
@@ -51,7 +53,7 @@ fun ChildrenSection(
 ) {
     Column(sectionModifier.fillMaxWidth()) {
         Text(
-            text = "Linked children",
+            text = stringResource(R.string.linked_children),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(horizontal = 20.dp)
         )
@@ -130,7 +132,7 @@ private fun ChildCard(
             ) {
                 Icon(
                     Icons.Outlined.Edit,
-                    contentDescription = "Change color",
+                    contentDescription = stringResource(R.string.change_color),
                     tint = color.onBanner,
                     modifier = Modifier.size(16.dp)
                 )
@@ -158,7 +160,7 @@ private fun ColorPickerDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Kart rengi") },
+        title = { Text(stringResource(R.string.card_color_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 ChildCardColor.entries.forEach { option ->
@@ -185,7 +187,7 @@ private fun ColorPickerDialog(
                         )
                         Spacer(Modifier.width(12.dp))
                         Text(
-                            text = option.label,
+                            text = stringResource(option.labelRes),
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -195,7 +197,7 @@ private fun ColorPickerDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Kapat")
+                Text(stringResource(R.string.close))
             }
         }
     )

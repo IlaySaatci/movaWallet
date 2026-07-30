@@ -23,9 +23,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.mova.wallet.R
 import com.mova.wallet.domain.model.Transaction
 import com.mova.wallet.ui.theme.ExpenseRed
 import com.mova.wallet.ui.theme.ExpenseRedDark
@@ -41,7 +43,7 @@ fun TransactionsSection(
 ) {
     Column(sectionModifier.fillMaxWidth()) {
         Text(
-            text = "Recent transactions",
+            text = stringResource(R.string.recent_transactions),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(horizontal = 20.dp)
         )

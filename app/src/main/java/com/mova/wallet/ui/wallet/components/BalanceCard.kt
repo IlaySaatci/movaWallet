@@ -17,7 +17,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.mova.wallet.R
 import com.mova.wallet.domain.model.Wallet
 import com.mova.wallet.ui.theme.AppGreen
 import com.mova.wallet.ui.theme.OnGreen
@@ -36,7 +38,7 @@ fun BalanceCard(
     ) {
         Column(Modifier.padding(20.dp)) {
             Text(
-                text = "Available balance",
+                text = stringResource(R.string.available_balance),
                 style = MaterialTheme.typography.labelLarge,
                 color = OnGreen.copy(alpha = 0.9f)
             )
@@ -65,7 +67,7 @@ fun BalanceCard(
                         contentColor = AppGreen
                     )
                 ) {
-                    Text("Top Up")
+                    Text(stringResource(R.string.top_up))
                 }
             }
         }
