@@ -37,20 +37,20 @@ import com.mova.wallet.util.MoneyFormatter
 @Composable
 fun TransactionsSection(
     transactions: List<Transaction>,
-    modifier: Modifier = Modifier
+    sectionModifier: Modifier = Modifier
 ) {
-    Column(modifier = modifier.fillMaxWidth()) {
+    Column(sectionModifier.fillMaxWidth()) {
         Text(
             text = "Recent transactions",
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(horizontal = 20.dp)
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(Modifier.height(8.dp))
         transactions.forEachIndexed { index, txn ->
             TransactionRow(txn)
             if (index < transactions.lastIndex) {
                 HorizontalDivider(
-                    modifier = Modifier.padding(horizontal = 20.dp),
+                    Modifier.padding(horizontal = 20.dp),
                     color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
                 )
             }
@@ -68,13 +68,13 @@ private fun TransactionRow(txn: Transaction) {
     }
 
     Row(
-        modifier = Modifier
+        Modifier
             .fillMaxWidth()
             .padding(horizontal = 20.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
-            modifier = Modifier
+            Modifier
                 .size(40.dp)
                 .clip(CircleShape)
                 .background(tint.copy(alpha = 0.12f)),
@@ -87,22 +87,22 @@ private fun TransactionRow(txn: Transaction) {
                 modifier = Modifier.size(20.dp)
             )
         }
-        Spacer(modifier = Modifier.width(12.dp))
-        Column(modifier = Modifier.weight(1f)) {
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
             Text(
                 text = txn.description,
                 style = MaterialTheme.typography.bodyLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Spacer(modifier = Modifier.height(2.dp))
+            Spacer(Modifier.height(2.dp))
             Text(
                 text = DateFormatter.formatIso(txn.date),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(Modifier.width(8.dp))
         Text(
             text = MoneyFormatter.formatSigned(txn.amount),
             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),

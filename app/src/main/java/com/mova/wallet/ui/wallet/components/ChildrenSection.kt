@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -22,74 +22,94 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.mova.wallet.domain.model.Child
+import com.mova.wallet.ui.theme.AppBlue
+import com.mova.wallet.ui.theme.AppGreen
+import com.mova.wallet.ui.theme.AppYellow
+import com.mova.wallet.ui.theme.BlueContainer
+import com.mova.wallet.ui.theme.GreenContainer
+import com.mova.wallet.ui.theme.OnYellow
+import com.mova.wallet.ui.theme.YellowContainer
 import com.mova.wallet.util.MoneyFormatter
+
+private data class BannerStyle(
+    val banner: Color,
+    val onBanner: Color,
+    val avatarBg: Color
+)
+
+private val childStyles = listOf(
+    BannerStyle(GreenContainer, AppGreen, AppGreen),
+    BannerStyle(YellowContainer, OnYellow, AppYellow),
+    BannerStyle(BlueContainer, AppBlue, AppBlue)
+)
 
 @Composable
 fun ChildrenSection(
     children: List<Child>,
-    modifier: Modifier = Modifier
+    sectionModifier: Modifier = Modifier
 ) {
-    Column(modifier = modifier.fillMaxWidth()) {
+    Column(sectionModifier.fillMaxWidth()) {
         Text(
             text = "Linked children",
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(horizontal = 20.dp)
         )
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(Modifier.height(12.dp))
         LazyRow(
             contentPadding = PaddingValues(horizontal = 20.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            items(children, key = { it.id }) { child ->
-                ChildCard(child)
+            itemsIndexed(children, key = { _, child -> child.id }) { index, child ->
+                ChildCard(child, childStyles[index % childStyles.size])
             }
         }
     }
 }
 
 @Composable
-private fun ChildCard(child: Child) {
+private fun ChildCard(child: Child, style: BannerStyle) {
     Surface(
         shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surface,
-        tonalElevation = 1.dp,
-        shadowElevation = 1.dp,
+        color = style.banner,
+        shadowElevation = 0.dp,
         modifier = Modifier.width(132.dp)
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
+            Modifier.padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Box(
-                modifier = Modifier
+                Modifier
                     .size(52.dp)
                     .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)),
+                    .background(style.avatarBg.copy(alpha = 0.25f)),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = child.initials,
                     style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.primary
+                    color = style.onBanner
                 )
             }
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(Modifier.height(10.dp))
             Text(
                 text = child.firstName,
                 style = MaterialTheme.typography.titleSmall,
+                color = style.onBanner,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center
             )
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(Modifier.height(4.dp))
             Text(
                 text = MoneyFormatter.format(child.walletBalance),
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = style.onBanner.copy(alpha = 0.85f),
                 maxLines = 1
             )
         }

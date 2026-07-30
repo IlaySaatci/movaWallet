@@ -5,8 +5,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.ViewModelProvider
+import com.mova.wallet.ui.MovaApp
 import com.mova.wallet.ui.theme.MovaWalletTheme
-import com.mova.wallet.ui.wallet.WalletDashboardScreen
 import com.mova.wallet.ui.wallet.WalletViewModel
 
 class MainActivity : ComponentActivity() {
@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         val container = (application as MovaWalletApp).container
-        val viewModel = ViewModelProvider(
+        val walletViewModel = ViewModelProvider(
             this,
             WalletViewModel.factory(
                 repository = container.walletRepository,
@@ -25,7 +25,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             MovaWalletTheme {
-                WalletDashboardScreen(viewModel = viewModel)
+                MovaApp(walletViewModel = walletViewModel)
             }
         }
     }

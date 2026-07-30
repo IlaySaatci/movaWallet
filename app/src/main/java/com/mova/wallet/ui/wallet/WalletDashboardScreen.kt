@@ -119,13 +119,13 @@ fun WalletDashboardScreen(
                         onTopUpClick = {
                             scope.launch { snackbar.showSnackbar("Top Up coming soon") }
                         },
-                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
+                        cardModifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
                     )
-                    Spacer(Modifier = Modifier.height(20.dp))
+                    Spacer(Modifier.height(20.dp))
                     ChildrenSection(children = state.dashboard.children)
-                    Spacer(modifier = Modifier.height(24.dp))
+                    Spacer(Modifier.height(24.dp))
                     TransactionsSection(transactions = state.dashboard.recentTransactions)
-                    Spacer(modifier = Modifier.height(24.dp))
+                    Spacer(Modifier.height(24.dp))
                 }
             }
 
@@ -141,7 +141,7 @@ fun WalletDashboardScreen(
                         onTopUpClick = {
                             scope.launch { snackbar.showSnackbar("Top Up coming soon") }
                         },
-                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
+                        cardModifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
                     )
                     Column(
                         Modifier
@@ -152,17 +152,17 @@ fun WalletDashboardScreen(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Icon(
-                            Icons.Outlined.AccountBalanceWallet,
+                            imageVector = Icons.Outlined.AccountBalanceWallet,
                             contentDescription = null,
-                            modifier = Modifier.size(64.dp),
-                            tint = MaterialTheme.colorScheme.primary
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(64.dp)
                         )
-                        Spacer(Modifier = Modifier.height(16.dp))
+                        Spacer(Modifier.height(16.dp))
                         Text(
                             "Nothing here yet",
                             style = MaterialTheme.typography.titleLarge
                         )
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(Modifier.height(8.dp))
                         Text(
                             "Balance is ${MoneyFormatter.format(state.dashboard.wallet.balance)}. " +
                                 "Top up or link a child to get started.",
@@ -184,24 +184,24 @@ fun WalletDashboardScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Icon(
-                        Icons.Outlined.CloudOff,
+                        imageVector = Icons.Outlined.CloudOff,
                         contentDescription = null,
-                        modifier = Modifier.size(64.dp),
-                        tint = MaterialTheme.colorScheme.error
+                        tint = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.size(64.dp)
                     )
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(Modifier.height(16.dp))
                     Text(
                         "Couldn't load wallet",
                         style = MaterialTheme.typography.titleLarge
                     )
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(Modifier.height(8.dp))
                     Text(
                         state.message,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center
                     )
-                    Spacer(modifier = Modifier.height(24.dp))
+                    Spacer(Modifier.height(24.dp))
                     Button(onClick = viewModel::retry) {
                         Text("Retry")
                     }

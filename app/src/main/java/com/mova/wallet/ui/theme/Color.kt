@@ -2,27 +2,37 @@ package com.mova.wallet.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val TealPrimary = Color(0xFF0F766E)
-val TealOnPrimary = Color(0xFFFFFFFF)
-val TealPrimaryContainer = Color(0xFFCCFBF1)
-val TealOnPrimaryContainer = Color(0xFF134E4A)
+val AppGreen = Color(0xFF4CAF50)
+val AppYellow = Color(0xFFFFC107)
+val AppBlue = Color(0xFF42A5F5)
 
-val TealDarkPrimary = Color(0xFF5EEAD4)
-val TealDarkOnPrimary = Color(0xFF003731)
-val TealDarkPrimaryContainer = Color(0xFF115E59)
-val TealDarkOnPrimaryContainer = Color(0xFFCCFBF1)
+val GreenContainer = Color(0xFFE8F5E9)
+val YellowContainer = Color(0xFFFFF8E1)
+val BlueContainer = Color(0xFFE3F2FD)
 
-val IncomeGreen = Color(0xFF15803D)
-val IncomeGreenDark = Color(0xFF4ADE80)
-val ExpenseRed = Color(0xFFB91C1C)
-val ExpenseRedDark = Color(0xFFF87171)
+val DarkGreenContainer = Color(0xFF1B5E20)
+val DarkYellowContainer = Color(0xFFF9A825)
+val DarkBlueContainer = Color(0xFF0D47A1)
 
-val LightBackground = Color(0xFFF7FAF9)
-val LightSurface = Color(0xFFFFFFFF)
-val LightOnSurface = Color(0xFF1A1C1B)
-val LightSurfaceVariant = Color(0xFFE6EEEC)
+val OnGreen = Color(0xFFFFFFFF)
+val OnYellow = Color(0xFF5D4037)
+val OnBlue = Color(0xFFFFFFFF)
 
-val DarkBackground = Color(0xFF0F1413)
-val DarkSurface = Color(0xFF1A2220)
-val DarkOnSurface = Color(0xFFE6EEEC)
-val DarkSurfaceVariant = Color(0xFF2A3432)
+val OnGreenContainer = Color(0xFF1B5E20)
+val OnYellowContainer = Color(0xFFF57F17)
+val OnBlueContainer = Color(0xFF0D47A1)
+
+val PureWhite = Color(0xFFFFFFFF)
+val SoftInk = Color(0xFF212121)
+val SoftGrey = Color(0xFF616161)
+val SoftGreyLight = Color(0xFFBDBDBD)
+
+val IncomeGreen = Color(0xFF43A047)
+val IncomeGreenDark = Color(0xFF81C784)
+val ExpenseRed = Color(0xFFE57373)
+val ExpenseRedDark = Color(0xFFEF9A9A)
+
+val DarkBackground = Color(0xFF121212)
+val DarkSurface = Color(0xFF1E1E1E)
+val DarkOnSurface = Color(0xFFEEEEEE)
+val DarkSurfaceVariant = Color(0xFF2C2C2C)

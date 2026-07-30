@@ -9,52 +9,62 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.mova.wallet.domain.model.Wallet
+import com.mova.wallet.ui.theme.AppGreen
+import com.mova.wallet.ui.theme.OnGreen
 import com.mova.wallet.util.MoneyFormatter
 
 @Composable
 fun BalanceCard(
     wallet: Wallet,
     onTopUpClick: () -> Unit,
-    modifier: Modifier = Modifier
+    cardModifier: Modifier = Modifier
 ) {
     Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.primaryContainer
+        modifier = cardModifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        color = AppGreen
     ) {
-        Column(modifier = Modifier.padding(20.dp)) {
+        Column(Modifier.padding(20.dp)) {
             Text(
                 text = "Available balance",
                 style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f)
+                color = OnGreen.copy(alpha = 0.9f)
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(Modifier.height(8.dp))
             Text(
                 text = MoneyFormatter.format(wallet.balance),
                 style = MaterialTheme.typography.displaySmall,
-                color = MaterialTheme.colorScheme.onPrimaryContainer
+                color = OnGreen
             )
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(Modifier.height(4.dp))
             Text(
                 text = wallet.currency,
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
+                color = OnGreen.copy(alpha = 0.85f)
             )
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(Modifier.height(16.dp))
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Button(onClick = onTopUpClick) {
+                Button(
+                    onClick = onTopUpClick,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color.White,
+                        contentColor = AppGreen
+                    )
+                ) {
                     Text("Top Up")
                 }
             }
