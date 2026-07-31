@@ -95,21 +95,21 @@ private fun ChildCard(
             ) {
                 Box(
                     Modifier
-                        .size(52.dp)
+                        .size(68.dp)
                         .clip(CircleShape)
                         .background(color.onBanner.copy(alpha = 0.15f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
                         text = child.initials,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleLarge,
                         color = color.onBanner
                     )
                 }
                 Spacer(Modifier.height(10.dp))
                 Text(
                     text = child.firstName,
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.titleMedium,
                     color = color.onBanner,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -118,7 +118,7 @@ private fun ChildCard(
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = MoneyFormatter.format(child.walletBalance),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.titleSmall,
                     color = color.onBanner.copy(alpha = 0.85f),
                     maxLines = 1
                 )
