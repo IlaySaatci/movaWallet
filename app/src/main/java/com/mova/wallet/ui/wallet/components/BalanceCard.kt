@@ -2,6 +2,7 @@ package com.mova.wallet.ui.wallet.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,28 +34,30 @@ fun BalanceCard(
 ) {
     Surface(
         modifier = cardModifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(20.dp),
         color = AppGreen
     ) {
-        Column(Modifier.padding(20.dp)) {
+        Column(
+            Modifier.padding(start = 16.dp, end = 22.dp, top = 22.dp, bottom = 10.dp)
+        ) {
             Text(
                 text = stringResource(R.string.available_balance),
                 style = MaterialTheme.typography.labelLarge,
                 color = OnGreen.copy(alpha = 0.9f)
             )
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(12.dp))
             Text(
                 text = MoneyFormatter.format(wallet.balance),
                 style = MaterialTheme.typography.displaySmall,
                 color = OnGreen
             )
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(2.dp))
             Text(
                 text = wallet.currency,
                 style = MaterialTheme.typography.bodySmall,
                 color = OnGreen.copy(alpha = 0.85f)
             )
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(8.dp))
             Row(
                 Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End,
@@ -62,6 +65,7 @@ fun BalanceCard(
             ) {
                 Button(
                     onClick = onTopUpClick,
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color.White,
                         contentColor = AppGreen

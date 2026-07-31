@@ -22,7 +22,14 @@ enum class ChildCardColor(
         }
 
         fun defaultForIndex(index: Int): ChildCardColor {
-            return entries[index % entries.size]
+            val defaults = listOf(
+                BABY_BLUE,
+                PASTEL_YELLOW,
+                PASTEL_PINK,
+                PISTACHIO,
+                LILAC
+            )
+            return defaults[index % defaults.size]
         }
     }
 }
